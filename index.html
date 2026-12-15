@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BasuraBalik — Plastic-for-Points Kiosk | Innovation Pitch</title>
+  <meta name="description" content="BasuraBalik: a smart reverse-vending kiosk that turns plastic bottles and cans into load, rice and school supplies. SDG 11, 12, 13, 14 innovation pitch from Cagayan de Oro.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="#top" class="logo">♻️ Basura<span>Balik</span></a>
+    <div class="links">
+      <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#demo">Try the demo</a>
+      <a href="#impact">Impact</a><a href="#model">Business model</a><a href="#roadmap">Roadmap</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <div class="sdgs">
+        <span class="sdg s11">SDG 11</span><span class="sdg s12">SDG 12</span><span class="sdg s13">SDG 13</span><span class="sdg s14">SDG 14</span>
+      </div>
+      <h1>Ang basura,<br><span>ibalik — bayran ka.</span></h1>
+      <p>BasuraBalik is a solar-powered <b>plastic-for-points kiosk</b> for sari-sari stores, schools and
+        barangay halls. Drop in a PET bottle or can, get points on your phone, and exchange them for <b>load, bugas
+        or school supplies</b>. Sorted plastic goes to recyclers instead of the Cagayan de Oro River.</p>
+      <div class="cta"><a class="btn" href="#demo">▶ Try the kiosk demo</a><a class="btn ghost" href="#model">See the business model</a></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="kiosk-mini">
+        <div class="km-screen"><b>+10</b><small>pts</small></div>
+        <div class="km-slot"></div>
+        <div class="km-solar"></div>
+        <div class="km-bottle">🧴</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="problem">
+    <h2>The problem</h2>
+    <div class="cards three">
+      <article class="card"><div class="ic">🌊</div><h3>Plastic flows to the sea</h3><p>Bottles and sachets end up in canals, the Cagayan de Oro River and Macajalar Bay, and clog drains during heavy rain, which makes flooding worse.</p></article>
+      <article class="card"><div class="ic">🪙</div><h3>No reason to segregate</h3><p>Families know they should segregate, but there is no direct, everyday reward. Recyclable plastic gets mixed with wet waste and loses its value.</p></article>
+      <article class="card"><div class="ic">🏭</div><h3>Recyclers lack clean supply</h3><p>Junk shops and recyclers want clean, sorted PET and aluminum, and brands now need recovery partners under the EPR Act of 2022 (RA 11898).</p></article>
+    </div>
+  </section>
+
+  <section class="section alt" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span>1</span><h3>Scan</h3><p>Open the BasuraBalik web app and scan the QR on the kiosk. No app install needed.</p></li>
+      <li><span>2</span><h3>Hulog</h3><p>Drop items one at a time. A camera + weight sensor checks the type and rejects non-recyclables.</p></li>
+      <li><span>3</span><h3>Points</h3><p>Points go straight to your account: 5–10 pts per bottle, 8 pts per can.</p></li>
+      <li><span>4</span><h3>Ilisan</h3><p>Redeem at the partner sari-sari store: load, bugas, notebooks, jeepney fare.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="demo">
+    <h2>Interactive demo: ang kiosk</h2>
+    <p class="sub">Click an item (or drag it into the slot) to drop it in. The kiosk checks it, gives points, and tracks your impact.</p>
+    <div class="demo">
+      <div class="bin-panel">
+        <h3>Imong basura</h3>
+        <div class="items" id="items"></div>
+        <button class="btn ghost small" id="resetDemo">↺ Reset demo</button>
+      </div>
+
+      <div class="kiosk" id="kiosk">
+        <div class="k-top">BASURABALIK <small>Kiosk #CDO-014 · Brgy. Carmen</small></div>
+        <div class="k-screen" id="kScreen">
+          <p class="k-msg" id="kMsg">Hulog na! 👇</p>
+          <p class="k-sub" id="kSub">Ready to scan</p>
+        </div>
+        <div class="k-slot" id="slot" aria-label="Drop slot">
+          <div class="k-scan" id="scanLine"></div>
+          <span>⬇ DROP HERE</span>
+        </div>
+        <div class="k-bin"><div class="k-fill" id="binFill"></div><small id="binText">Bin 0%</small></div>
+      </div>
+
+      <div class="wallet">
+        <h3>📱 Imong wallet</h3>
+        <div class="points"><b id="points">0</b><span>points</span></div>
+        <div class="impact-mini">
+          <div><b id="iItems">0</b><small>items</small></div>
+          <div><b id="iGrams">0 g</b><small>plastic & metal</small></div>
+          <div><b id="iCo2">0 g</b><small>CO₂e avoided*</small></div>
+        </div>
+        <h4>Ilisan (redeem)</h4>
+        <div class="rewards" id="rewards"></div>
+        <h4>History</h4>
+        <ul class="history" id="history"><li class="muted">Wala pa.</li></ul>
+        <p class="fine">*Rough estimate for the demo: about 1.5 kg CO₂e avoided per kg of plastic or aluminum recycled.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="impact">
+    <h2>Pilot projection</h2>
+    <p class="sub">Change the numbers and see what a barangay pilot could collect in one month. All figures are <b>projections</b>, not real results.</p>
+    <div class="proj">
+      <div class="proj-controls">
+        <label>Kiosks deployed <b id="kOut">5</b><input type="range" id="kiosks" min="1" max="40" value="5"></label>
+        <label>Active users per kiosk <b id="uOut">120</b><input type="range" id="users" min="20" max="400" step="10" value="120"></label>
+        <label>Items per user per week <b id="wOut">8</b><input type="range" id="perWeek" min="1" max="30" value="8"></label>
+        <label>Recycler price per kg (₱) <b id="pOut">18</b><input type="range" id="price" min="5" max="40" value="18"></label>
+      </div>
+      <div class="proj-out">
+        <div class="stat"><b id="pItems">0</b><span>items / month</span></div>
+        <div class="stat"><b id="pKg">0</b><span>kg kept out of waterways</span></div>
+        <div class="stat"><b id="pRev">₱0</b><span>recyclable sales / month</span></div>
+        <div class="stat"><b id="pPts">₱0</b><span>rewards paid to families</span></div>
+      </div>
+    </div>
+    <p class="gap" id="pGap"></p>
+    <h3 class="chart-title">Simulated barangay leaderboard (kg / month)</h3>
+    <canvas id="chart" width="900" height="280" aria-label="Simulated barangay leaderboard chart"></canvas>
+  </section>
+
+  <section class="section" id="model">
+    <h2>Business model</h2>
+    <div class="cards three">
+      <article class="card"><div class="ic">♻️</div><h3>Recyclable sales</h3><p>Clean, sorted PET and aluminum are sold by the kilo to accredited recyclers. Sorted material sells for more than mixed junk.</p></article>
+      <article class="card"><div class="ic">🏷️</div><h3>EPR partnerships</h3><p>Beverage and FMCG brands sponsor kiosks and points to meet their plastic-recovery obligations, with a dashboard for verified kilos.</p></article>
+      <article class="card"><div class="ic">🏪</div><h3>Sari-sari foot traffic</h3><p>Host stores earn a small fee per redemption and get more customers. Rewards are bought from the host store itself.</p></article>
+    </div>
+    <div class="unit">
+      <h3>Unit economics (per kiosk per month, default pilot numbers)</h3>
+      <table>
+        <tr><td>Kiosk build (solar panel, ESP32, camera, load cell, steel body)</td><td>₱38,000 one-time</td></tr>
+        <tr><td>Rewards paid to families (≈ 4,160 items × 6.5 pts × ₱0.20)</td><td>− ₱5,400</td></tr>
+        <tr><td>Operations (data, collection trip, maintenance)</td><td>− ₱2,500</td></tr>
+        <tr><td>Recyclable sales (≈ 92 kg × ₱18)</td><td>+ ₱1,650</td></tr>
+        <tr><td>EPR brand sponsorship</td><td>+ ₱7,000</td></tr>
+        <tr><td>Screen ads (host store and local brands)</td><td>+ ₱1,000</td></tr>
+        <tr><td><b>Net per kiosk</b>, so payback is about 22 months (faster with more users per kiosk)</td><td>≈ + ₱1,750</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="section alt" id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="timeline">
+      <div class="t-item"><b>Q1 2027</b><p>Prototype: ESP32 + load cell + phone-camera classifier. Test with Liceo student org.</p></div>
+      <div class="t-item"><b>Q2 2027</b><p>Pilot: 3 kiosks in Brgy. Carmen, Lapasan and Bulua with partner sari-sari stores.</p></div>
+      <div class="t-item"><b>Q3 2027</b><p>EPR sponsor deal and recycler contract; reach 1 tonne per month.</p></div>
+      <div class="t-item"><b>2028</b><p>Expand to 40 kiosks across Northern Mindanao schools and markets.</p></div>
+    </div>
+  </section>
+
+  <section class="section team">
+    <h2>Team</h2>
+    <div class="member"><div class="avatar">JF</div><div><h3>John Francis</h3><p>BS Computer Engineering, Liceo de Cagayan University. Hardware prototype, web app and pitch.</p></div></div>
+  </section>
+
+  <footer class="footer">
+    <p><b>BasuraBalik</b> — Ang basura, ibalik. Student innovation concept from Cagayan de Oro.</p>
+    <p class="fine">Concept project. The kiosk, partners, leaderboard and projections are illustrative and not real data.</p>
+    <p>Made by John Francis</p>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>
